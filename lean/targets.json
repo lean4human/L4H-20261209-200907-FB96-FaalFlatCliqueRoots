@@ -9,5 +9,33 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-200907-FB96-FaalFlatCliqueRoots",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every finite simple undirected graph $G$ that is 2-connected, $K_5$-free, flat, and has no isolated triangles, is every complex zero of its clique polynomial $C(G,x)$ real, with $-1$ a root of multiplicity exactly two?",
+          "title": "Clique roots of 2-connected flat graphs (Teimoori Faal, Conjecture 1)",
+          "value": "The conjecture asks whether the real-rootedness in Theorem 3.3 extends to flat graphs that may contain four-vertex cliques under the stated connectivity and triangle conditions. It also specifies the exact multiplicity of the root at $-1$."
+        },
+        "zh": {
+          "statement": "设 $G$ 是任意有限简单无向图，且 $G$ 是 2-连通的、不含 $K_5$、平坦且没有孤立三角形。团多项式 $C(G,x)$ 的所有复零点是否都是实数，并且 $-1$ 是否总为恰好二重的根？",
+          "title": "2-连通平坦图的团多项式根（Teimoori Faal，猜想 1）",
+          "value": "猜想考察在给定的连通性与三角形条件下，定理 3.3 的实根性结论能否推广到允许含四顶点团的平坦图，并进一步指定 $-1$ 的根重数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Hossein Teimoori Faal"
+        ],
+        "locator": "Section 4, Conjecture 1, p. 6. See Equation (1) on p. 1, Definition 2.2 on p. 4, and Definition 4.1 on p. 6.",
+        "path": "README.md",
+        "prior_credit": "Hossein Teimoori Faal posed Conjecture 1. TrureTuring refuted it with a 12-vertex graph satisfying every hypothesis and having a nonreal clique-polynomial root. The formal refutation is D5.S3.Combinatorics.Graph.CliquePolynomial.TeimooriFaalFlatCliqueRoots.result at commit 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+        "revision": "44b5224a5a9585af9126df5938717cac360898f3",
+        "sha256": "3f0b5e39d0410e50781909a6302443dd1660af740d91a559c616b2268f88df5f"
+      },
+      "state": "preparing",
+      "target_digest": "20c9a1fa293ab2a903df79cdd5f1bfc55d02f68b04bb846f3f373eb603823bfc"
+    }
+  }
 }
