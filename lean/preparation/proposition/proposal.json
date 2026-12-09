@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every finite simple undirected graph $G$ that is 2-connected,",
+      "id": "finite-simple-graphs",
+      "lean_fragment": "∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A graph is 2-connected if it has at least three vertices, is connected, and remains connected after deletion of any one vertex.",
+      "id": "two-connectivity",
+      "lean_fragment": "G.Connected ∧ ∀ v, (G.induce {v}ᶜ).Connected",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It is $K_5$-free if it contains no clique of size five.",
+      "id": "five-clique-free",
+      "lean_fragment": "G.CliqueFree 5 → FaalFlat G → FaalNoIsolatedTriangle G →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It is flat if each edge belongs to at most two triangles.",
+      "id": "flatness",
+      "lean_fragment": "∀ u v, G.Adj u v → (Finset.univ.filter fun w => G.Adj u w ∧ G.Adj v w).card ≤ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A triangle is isolated if its three vertices have no common neighbor.",
+      "id": "no-isolated-triangles",
+      "lean_fragment": "∀ u v w, G.Adj u v → G.Adj v w → G.Adj u w →\n    ∃ x, G.Adj u x ∧ G.Adj v x ∧ G.Adj w x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $k$, let $c_k(G)$ be the number of $k$-vertex cliques, with $c_0(G)=1$ for the empty clique. Write $\\omega(G)$ for the clique number. The clique polynomial is\n$$C(G,x)=\\sum_{k=0}^{\\omega(G)} c_k(G)x^k.$$",
+      "id": "clique-polynomial",
+      "lean_fragment": "∑ j ∈ Finset.range (Fintype.card V + 1), C ((G.cliqueFinset j).card : ℤ) * X ^ j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every complex zero of its clique polynomial $C(G,x)$ real",
+      "id": "all-roots-real",
+      "lean_fragment": "(∀ z : ℂ, aeval z (faalCliquePolynomial G) = 0 → z.im = 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with $-1$ a root of multiplicity exactly two?",
+      "id": "minus-one-double-root",
+      "lean_fragment": "(faalCliquePolynomial G).rootMultiplicity (-1) = 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-44b5224a5a9585af9126df5938717cac360898f3",
+  "reading": {
+    "en": {
+      "contribution": "The formalization fixes one universal proposition about finite simple undirected graphs. It makes the graph conditions explicit, evaluates the integer clique polynomial over the complexes, and preserves the conjunction with exact root multiplicity two.",
+      "credit": "Hossein Teimoori Faal posed Conjecture 1 in On Clique Roots of Flat Graphs, arXiv:2112.09721v1, 17 December 2021, Section 4, p. 6. TrureTuring supplied the later formal refutation in TeimooriFaalFlatCliqueRoots.result at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+      "motivation": "Section 4 asks how far the real-rootedness asserted for K₄-free flat graphs in Theorem 3.3 extends when four-vertex cliques are allowed. Conjecture 1 proposes a restricted K₅-free class and specifies the multiplicity at −1.",
+      "statement": "For every finite simple undirected graph $G$ that is 2-connected, $K_5$-free, flat, and has no isolated triangles, is every complex zero of its clique polynomial $C(G,x)$ real, with $-1$ a root of multiplicity exactly two?",
+      "title": "Clique roots of 2-connected flat graphs (Teimoori Faal, Conjecture 1)"
+    },
+    "zh": {
+      "contribution": "冻结目标将猜想写成关于有限简单无向图的全称命题，明确每项图论假设，以整数团计数构造多项式，在复数域检验其全部零点，并保留 −1 恰为二重根这一合取项。",
+      "credit": "Hossein Teimoori Faal 在 2021 年 12 月 17 日发布的 arXiv:2112.09721v1 第 4 节第 6 页提出猜想 1。TrureTuring 随后在固定提交 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 的 TeimooriFaalFlatCliqueRoots.result 给出形式化否证。",
+      "motivation": "第 4 节追问定理 3.3 所述不含四顶点团的平坦图的实根性可以推广到什么范围。猜想 1 允许四顶点团，保留指定的连通性与三角形条件，并给出 −1 的确切重数。",
+      "statement": "设 $G$ 是任意有限简单无向图，且 $G$ 是 2-连通的、不含 $K_5$、平坦且没有孤立三角形。团多项式 $C(G,x)$ 的所有复零点是否都是实数，并且 $-1$ 是否总为恰好二重的根？",
+      "title": "2-连通平坦图的团多项式根（Teimoori Faal，猜想 1）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-200907-FB96-FaalFlatCliqueRoots",
+  "review_scope": {
+    "boundary_cases": "The order bound excludes graphs below three vertices from the connectivity condition. The constant term counts the empty clique. Every triangle must extend to a four-clique, and triangle-free graphs satisfy that condition vacuously.",
+    "correspondence": {
+      "conclusion": "The first conjunct forces the imaginary part of every complex zero to vanish. The second asserts that the multiplicity of −1 in the integer clique polynomial is exactly two.",
+      "correspondence": "Common neighbors count triangles at edges and witness four-clique extensions of triangles. The Lean sum through the vertex count agrees with Equation (1) because the clique-count coefficients above the clique number vanish.",
+      "definitions": "Equation (1) includes the unique empty clique and sums to the clique number. Definition 2.2 counts triangles through each edge. Definition 4.1 defines an isolated triangle by an empty intersection of its three open neighborhoods.",
+      "hypotheses": "The target quantifies over finite simple graphs, then requires at least three vertices, connectivity before and after each single deletion, freedom from five-cliques, at most two triangles through each edge, and a common neighbor for each triangle.",
+      "reviewer": "site-review-oQfC3bgDTQKcqPJHLRkdOL93tc9l_dQRz_yJK0OZyYA",
+      "scope": "The full conjunction of Conjecture 1 is registered in the affirmative direction as wishpool_target_prop. The later TrureTuring declaration refutes that proposition via the real-rootedness conjunct.",
+      "source_statement": "Section 4, Conjecture 1, printed p. 6, states that the indicated class has only clique roots and always has the root −1 of multiplicity two. The paper fixes finite simple undirected graphs in Section 1, p. 1."
+    },
+    "dependencies": "The frozen file uses Mathlib for simple graphs, clique enumeration, induced-subgraph connectivity and complex polynomial evaluation. Its graph predicates and polynomial are given directly in the source.",
+    "domains": "Fintype and SimpleGraph supply finite vertices, symmetric adjacency and looplessness. Decidable equality and adjacency implement finite counts and can be chosen classically on any graph in the paper. The polynomial has integer coefficients and complex evaluation.",
+    "nonvacuity": "The four-cycle is connected before and after every vertex deletion, has order four, contains neither a triangle nor a five-clique, and has zero triangles through each edge. Thus all graph hypotheses are jointly realizable.",
+    "preparer": "site-publication-44b5224a5a9585af9126df5938717cac360898f3",
+    "reviewer": "site-review-oQfC3bgDTQKcqPJHLRkdOL93tc9l_dQRz_yJK0OZyYA",
+    "source_sha256": "3f0b5e39d0410e50781909a6302443dd1660af740d91a559c616b2268f88df5f",
+    "target_digest": "20c9a1fa293ab2a903df79cdd5f1bfc55d02f68b04bb846f3f373eb603823bfc"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Hossein Teimoori Faal"
+    ],
+    "locator": "Section 4, Conjecture 1, p. 6. See Equation (1) on p. 1, Definition 2.2 on p. 4, and Definition 4.1 on p. 6.",
+    "path": "README.md",
+    "prior_credit": "Hossein Teimoori Faal posed Conjecture 1. TrureTuring refuted it with a 12-vertex graph satisfying every hypothesis and having a nonreal clique-polynomial root. The formal refutation is D5.S3.Combinatorics.Graph.CliquePolynomial.TeimooriFaalFlatCliqueRoots.result at commit 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+    "revision": "44b5224a5a9585af9126df5938717cac360898f3",
+    "sha256": "3f0b5e39d0410e50781909a6302443dd1660af740d91a559c616b2268f88df5f"
+  },
+  "source_digest": "3f0b5e39d0410e50781909a6302443dd1660af740d91a559c616b2268f88df5f",
+  "sources": {
+    "README.md": {
+      "sha256": "3f0b5e39d0410e50781909a6302443dd1660af740d91a559c616b2268f88df5f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Clique\nimport Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected\nimport Mathlib.Analysis.Complex.Polynomial.Basic\n\nopen Polynomial\n\n/-- The coefficient of degree j counts the j-cliques of G, including the empty clique. -/\nnoncomputable def faalCliquePolynomial {V : Type} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] : ℤ[X] :=\n  ∑ j ∈ Finset.range (Fintype.card V + 1), C ((G.cliqueFinset j).card : ℤ) * X ^ j\n\n/-- Each edge belongs to at most two triangles. -/\ndef FaalFlat {V : Type} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] : Prop :=\n  ∀ u v, G.Adj u v → (Finset.univ.filter fun w => G.Adj u w ∧ G.Adj v w).card ≤ 2\n\n/-- Every triangle lies in a four-vertex clique. -/\ndef FaalNoIsolatedTriangle {V : Type} (G : SimpleGraph V) : Prop :=\n  ∀ u v w, G.Adj u v → G.Adj v w → G.Adj u w →\n    ∃ x, G.Adj u x ∧ G.Adj v x ∧ G.Adj w x\n\n/-- Connectivity before and after any single vertex deletion. -/\ndef FaalBiconnected {V : Type} (G : SimpleGraph V) : Prop :=\n  G.Connected ∧ ∀ v, (G.induce {v}ᶜ).Connected\n\n/-- Teimoori Faal, Conjecture 1, arXiv:2112.09721v1, p. 6. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],\n    3 ≤ Fintype.card V →\n    FaalBiconnected G →\n    G.CliqueFree 5 → FaalFlat G → FaalNoIsolatedTriangle G →\n      (∀ z : ℂ, aeval z (faalCliquePolynomial G) = 0 → z.im = 0) ∧\n        (faalCliquePolynomial G).rootMultiplicity (-1) = 2\n",
+    "state": "preparing",
+    "target_digest": "20c9a1fa293ab2a903df79cdd5f1bfc55d02f68b04bb846f3f373eb603823bfc"
+  },
+  "target_id": "proposition"
+}
