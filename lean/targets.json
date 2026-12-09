@@ -24,6 +24,30 @@
           "value": "猜想考察在给定的连通性与三角形条件下，定理 3.3 的实根性结论能否推广到允许含四顶点团的平坦图，并进一步指定 $-1$ 的根重数。"
         }
       },
+      "review": {
+        "boundary_cases": "The order bound excludes graphs below three vertices from the connectivity condition. The constant term counts the empty clique. Every triangle must extend to a four-clique, and triangle-free graphs satisfy that condition vacuously.",
+        "correspondence": {
+          "conclusion": "The first conjunct forces the imaginary part of every complex zero to vanish. The second asserts that the multiplicity of −1 in the integer clique polynomial is exactly two.",
+          "correspondence": "Common neighbors count triangles at edges and witness four-clique extensions of triangles. The Lean sum through the vertex count agrees with Equation (1) because the clique-count coefficients above the clique number vanish.",
+          "definitions": "Equation (1) includes the unique empty clique and sums to the clique number. Definition 2.2 counts triangles through each edge. Definition 4.1 defines an isolated triangle by an empty intersection of its three open neighborhoods.",
+          "hypotheses": "The target quantifies over finite simple graphs, then requires at least three vertices, connectivity before and after each single deletion, freedom from five-cliques, at most two triangles through each edge, and a common neighbor for each triangle.",
+          "reviewer": "site-review-oQfC3bgDTQKcqPJHLRkdOL93tc9l_dQRz_yJK0OZyYA",
+          "scope": "The full conjunction of Conjecture 1 is registered in the affirmative direction as wishpool_target_prop. The later TrureTuring declaration refutes that proposition via the real-rootedness conjunct.",
+          "source_statement": "Section 4, Conjecture 1, printed p. 6, states that the indicated class has only clique roots and always has the root −1 of multiplicity two. The paper fixes finite simple undirected graphs in Section 1, p. 1."
+        },
+        "dependencies": "The frozen file uses Mathlib for simple graphs, clique enumeration, induced-subgraph connectivity and complex polynomial evaluation. Its graph predicates and polynomial are given directly in the source.",
+        "domains": "Fintype and SimpleGraph supply finite vertices, symmetric adjacency and looplessness. Decidable equality and adjacency implement finite counts and can be chosen classically on any graph in the paper. The polynomial has integer coefficients and complex evaluation.",
+        "evidence": {
+          "audit_sha256": "5ae012745fb3549133315d54d643a326063ea3f86cac0f366fed2b91c3c36427",
+          "owner_pull_request": 1,
+          "proposal_sha256": "53eeff70aec9a3a537dc99d1e2473725d65449887494595a0d4eb901db6cb72b"
+        },
+        "nonvacuity": "The four-cycle is connected before and after every vertex deletion, has order four, contains neither a triangle nor a five-clique, and has zero triangles through each edge. Thus all graph hypotheses are jointly realizable.",
+        "preparer": "site-publication-44b5224a5a9585af9126df5938717cac360898f3",
+        "reviewer": "site-review-oQfC3bgDTQKcqPJHLRkdOL93tc9l_dQRz_yJK0OZyYA",
+        "source_sha256": "3f0b5e39d0410e50781909a6302443dd1660af740d91a559c616b2268f88df5f",
+        "target_digest": "20c9a1fa293ab2a903df79cdd5f1bfc55d02f68b04bb846f3f373eb603823bfc"
+      },
       "source": {
         "authors": [
           "Hossein Teimoori Faal"
@@ -34,7 +58,7 @@
         "revision": "44b5224a5a9585af9126df5938717cac360898f3",
         "sha256": "3f0b5e39d0410e50781909a6302443dd1660af740d91a559c616b2268f88df5f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "20c9a1fa293ab2a903df79cdd5f1bfc55d02f68b04bb846f3f373eb603823bfc"
     }
   }
