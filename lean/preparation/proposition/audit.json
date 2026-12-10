@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The independent order hypothesis filters vertex sets of sizes zero, one and two before the conclusion.",
+      "clause": "finite-simple-graphs",
+      "conclusion": "Both assertions about the clique polynomial apply to each graph satisfying the stated antecedents.",
+      "definitions": "SimpleGraph gives symmetric loopless adjacency. Fintype gives a finite vertex set for the graph.",
+      "dependencies": "The source uses the Mathlib SimpleGraph and Fintype interfaces for the graph and its enumeration.",
+      "hypotheses": "Decidable equality and adjacency allow the finite counts and can be supplied for each graph using classical decidability.",
+      "nonvacuity": "A graph on four vertices, such as the four-cycle, supplies an input in this universe.",
+      "quantifiers": "Every finite vertex type and every simple graph on it enter the universal claim before its hypotheses.",
+      "scope_and_credit": "The domain comes from Section 1, p. 1, of Hossein Teimoori Faal’s paper and governs Conjecture 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Requiring at least three vertices handles the usual order convention for 2-connected graphs.",
+      "clause": "two-connectivity",
+      "conclusion": "Both root conditions are asserted on graphs that meet the order and connectivity requirements.",
+      "definitions": "The complement of the singleton {v} is the remaining vertex set. The target also requires 3 ≤ Fintype.card V.",
+      "dependencies": "Mathlib SimpleGraph.Connected and SimpleGraph.induce express connectivity and the vertex-deleted graph.",
+      "hypotheses": "The order bound and FaalBiconnected occur as successive antecedents of the same universal statement.",
+      "nonvacuity": "Deleting any vertex of the four-cycle leaves a connected path, and the full cycle is connected.",
+      "quantifiers": "The full graph is connected and the induced graph remaining after deletion is connected for every vertex v.",
+      "scope_and_credit": "This spells out the 2-connected qualification in Conjecture 1, using the vertex-deletion notation described in Section 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Four-vertex cliques are allowed. Any clique larger than four would contain a five-vertex clique.",
+      "clause": "five-clique-free",
+      "conclusion": "The two root conditions are imposed on this K₅-free class together with the other graph conditions.",
+      "definitions": "CliqueFree 5 excludes a five-element vertex set whose distinct vertices are pairwise adjacent.",
+      "dependencies": "The Mathlib clique interface supplies the CliqueFree predicate used in the frozen antecedent.",
+      "hypotheses": "CliqueFree 5 is conjoined in effect with 2-connectivity, flatness and absence of isolated triangles by successive implications.",
+      "nonvacuity": "Every graph on four vertices, including the four-cycle and K₄, satisfies the prohibition.",
+      "quantifiers": "For each graph in the universal claim, the absence of a five-vertex clique is a graph-wide requirement.",
+      "scope_and_credit": "Conjecture 1 on p. 6 uses K₅-free graphs, and Theorem 3.3 on p. 5 supplies the background about K₄-free graphs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Edges contained in zero, one or two triangles meet the bound. Pairs without an edge trigger no count restriction.",
+      "clause": "flatness",
+      "conclusion": "Graphs must satisfy the per-edge upper bound before the conjecture asserts either root property.",
+      "definitions": "For an edge, its common neighbors correspond one-to-one to the third vertices of triangles containing that edge.",
+      "dependencies": "Finset.univ and the decidable adjacency predicate supply the finite set whose cardinality is bounded.",
+      "hypotheses": "FaalFlat imposes the bound of two separately on the common-neighbor count of every edge.",
+      "nonvacuity": "Edges of the four-cycle lie in zero triangles, and edges of K₄ lie in exactly two triangles.",
+      "quantifiers": "Each pair of vertices u and v is tested when adjacency makes the pair an edge of the graph.",
+      "scope_and_credit": "The count is the flatness condition in Definition 2.2 on p. 4, used directly in Conjecture 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Looplessness makes a triangle triple distinct and forces the common neighbor outside it. A triangle-free graph satisfies the requirement vacuously.",
+      "clause": "no-isolated-triangles",
+      "conclusion": "The common-neighbor condition restricts the graphs in both root assertions of the universal statement.",
+      "definitions": "Definition 4.1 uses the intersection of the three open neighborhoods. The Lean witness belongs to that intersection.",
+      "dependencies": "The formula uses adjacency and relies on the simple graph structure for symmetry and absence of loops.",
+      "hypotheses": "The antecedent FaalNoIsolatedTriangle requires each triangle to have a common neighbor and thereby lie in a four-clique.",
+      "nonvacuity": "In K₄ the fourth vertex witnesses the condition for any triangle, so the antecedent also has examples with triangles.",
+      "quantifiers": "For every triple whose three edges exist, a vertex adjacent to all three must exist.",
+      "scope_and_credit": "Definition 4.1 on p. 6 supplies isolated triangles as used in Conjecture 1 on that same page.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The unique empty clique gives constant coefficient 1. Degrees above the clique number contribute zero up to the vertex count.",
+      "clause": "clique-polynomial",
+      "conclusion": "This is the same polynomial for the complex evaluation and the integer multiplicity at −1.",
+      "definitions": "SimpleGraph.cliqueFinset enumerates vertex sets of the given size that are cliques. Its cardinality is the integer coefficient of X to that degree.",
+      "dependencies": "Mathlib supplies cliqueFinset and Polynomial.C, X and exponentiation. The natural cardinalities are cast to integers.",
+      "hypotheses": "The sum needs a finite vertex set and its enumeration. The four graph conditions are applied later in the target.",
+      "nonvacuity": "The constant coefficient makes the clique polynomial nonzero for every graph, including graphs without triangles.",
+      "quantifiers": "Each natural degree j up to the number of vertices contributes its clique count to the sum.",
+      "scope_and_credit": "The polynomial and the empty-clique convention are Equation (1) on p. 1 and Definition 2.1 on p. 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The implication places no condition on complex inputs where the evaluation is nonzero. It applies to roots of any multiplicity.",
+      "clause": "all-roots-real",
+      "conclusion": "The first conjunct is real-rootedness of the full polynomial over the complex root domain.",
+      "definitions": "A complex zero is given by aeval z of the integer clique polynomial equal to zero. Real complex numbers have zero imaginary part.",
+      "dependencies": "Mathlib aeval maps the integer coefficients to the complexes, and Complex.im tests realness.",
+      "hypotheses": "The graph conditions apply before the universal quantifier over z. Vanishing at z is the antecedent for that particular root.",
+      "nonvacuity": "For K₄, which satisfies the graph conditions, the binomial clique counts give the root −1, so the root implication has genuine inputs.",
+      "quantifiers": "For every graph meeting the antecedents and every complex number z, a vanishing evaluation forces zero imaginary part.",
+      "scope_and_credit": "The first sentence of Conjecture 1 uses the p. 1 definition of clique root, meaning a real root. TrureTuring refutes this conjunct.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An absent root has multiplicity zero because the polynomial is nonzero. A root of multiplicity above two also fails the equality.",
+      "clause": "minus-one-double-root",
+      "conclusion": "Equality to two requires that −1 is a zero and that its order of vanishing is exactly two.",
+      "definitions": "Root multiplicity at −1 counts the power of the monic factor X + 1. Integer coefficients give the same multiplicity over the complexes.",
+      "dependencies": "Mathlib Polynomial.rootMultiplicity on the integer polynomial states exact multiplicity at the integer −1.",
+      "hypotheses": "The graph assumptions precede this conjunct. Real-rootedness is the other required conclusion of the same implication.",
+      "nonvacuity": "The archive records K₄ as a graph meeting the antecedents where this obligation is independently testable via its clique counts.",
+      "quantifiers": "The same outer universal quantifier over admissible graphs applies to the exact multiplicity assertion.",
+      "scope_and_credit": "The second sentence of Faal’s Conjecture 1 on p. 6 gives the point and its multiplicity. The target retains both parts of his conjecture.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "53eeff70aec9a3a537dc99d1e2473725d65449887494595a0d4eb901db6cb72b",
+  "repository": "lean4human/L4H-20261209-200907-FB96-FaalFlatCliqueRoots",
+  "reviewer_operation": "site-review-oQfC3bgDTQKcqPJHLRkdOL93tc9l_dQRz_yJK0OZyYA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Checked the complete two-sentence Conjecture 1 on printed p. 6 against the frozen README and Lean proposition. Section 1 fixes the graph domain, Equation (1) fixes the clique polynomial including degree zero, and Definitions 2.2 and 4.1 fix flatness and isolated triangles. The frozen target preserves all four graph qualifications, every complex zero in the first conjunct, and the exact multiplicity at −1 in the second conjunct. Questions 4.1–4.3 and Conjecture 2 are separate source questions.",
+  "source_digest": "3f0b5e39d0410e50781909a6302443dd1660af740d91a559c616b2268f88df5f",
+  "target_id": "proposition"
+}
